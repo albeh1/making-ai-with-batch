@@ -473,15 +473,6 @@ pause
 del temp.vbs
 goto opening
 
-:happybirthday
-echo Happy Birthday, Master!
-echo set speech = Wscript.CreateObject("Sapi.spVoice") >> "temp.vbs"
-set text=Happy Birthday to you! Happy Birthday to you! Happy Borthday dear Masssttttterrrr. Happy birthday to you!!!!!!
-echo speech.speak "%text%" >> "temp.vbs"
-start temp.vbs
-pause
-del temp.vbs
-
 :websearchermode
 color 76
 cls
