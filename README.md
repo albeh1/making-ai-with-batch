@@ -1,1 +1,1 @@
-my goal is to try and create an ai chatbot entirely with batch code and using NO ai to help me
+my goal is to try and create an ai chatbot entirely with batch code and using NO ai to help me if you are wonderong what the jumble of letters and numbers are after you enter your name, if you blur your eyes it shows a picture
