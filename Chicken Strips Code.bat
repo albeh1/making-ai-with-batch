@@ -4,7 +4,11 @@ set clearance= default
 set hummusname= default
 color 70
 set name= Default
-echo What is your first name?
+set /p oldname=<namemem.txt
+set /p favhobby=<hobbymem.txt
+set /p favcolor=<colormem.txt
+cls
+echo What is your first name, perhaps it is %oldname%?
 set /p name=
 if %name% == tester goto opening
 if %name% == albie goto owner
@@ -14,6 +18,10 @@ if %name% == Albie goto owner
 if %name% == Hummus set hummusname= true
 if %name% == hummus set hummusname= true
 echo Welcome %name%
+
+del namemem.txt 2>nul
+echo %name% >> namemem.txt
+
 
 ping localhost -n 3 >nul
 echo                                                                        ~JYYY!                      
@@ -36,19 +44,14 @@ echo             .?P5?~:.        .~?Y55YJ?7!!~~~~!G#YYYJJJ????????J??7!^.       
 echo                ^7JY5YJ?!~:...    .:^~!77????7~.                    .:^^!7?JY5YJ~.                  
 echo                    .:~!?JYYYYYYYYJJ??777!!!~~~~!!!!!!777???JJJYYYY5YYYJ?7!^:.                      
 echo                             ...::^^~~!!!7777????????777!!!~~^^::...                                
-ping localhost -n 3 >nul 
+ping localhost -n 3 >nul            
 
-echo set speech = Wscript.CreateObject("Sapi.spVoice") >> "temp.vbs"
-set text=Welcome to Chicken Strips, %name%.
-echo speech.speak "%text%" >> "temp.vbs"
-start temp.vbs
-del temp.vbs                
-
-echo I am Chicken Strips. An AI Chatbot designed to help people. Remember, only type in lowercase and do not use any form of punctuation. Also, please use dashes instead of spaces when asking questions, otherwise it will not work. There are 2 modes, default, and websearcher, to switch between modes, type switch-to-BLANK-mode. Where the blank is, type the mode. The typing rules apply in both modes, and when you switch modes. Currently, you are in default mode. You may now type. Thank you.
+echo I am Chicken Strips. An AI Chatbot designed to help people. Remember, only type in lowercase and do not use any form of punctuation. Also, please use dashes instead of spaces when asking questions, otherwise it will not work. There are 2 modes, default, and websearcher, to switch between modes, type switch-to-BLANK-mode. Where the blank is, type the mode. The typing rules apply in both modes, and when you switch modes. Currently, you are in default mode. If you want to answer questions to et the AI know more about you and personalize things, type "questions". You may now type. Thank you.
 :opening
 
 set /p question= 
 
+if %question% == questions goto memquest
 if %question% == snort goto snort
 if %question% == wsg goto wsg
 if %question% == open-photos goto photoapp
@@ -106,6 +109,24 @@ if %question% == open-youtube goto youtube
 
 if %clearance% == hasclearance goto specialtypo
 if %clearance% == default goto regtypo
+
+
+:memquest
+del hobbymem.txt
+del colormem.txt
+cls
+echo What is one of your hobbies?
+set /p memquestt=
+echo %memquestt%, interesting!
+pause
+echo What is your favorite color?
+set /p memquesttt=
+echo I love %memquesttt% too!
+pause
+echo Thanks for participating, this info will be remembered next time you open me!
+echo %memquestt% >> hobbymem.txt
+echo %memquesttt% >> colormem.txt
+goto opening
 
 :memorygame
 echo To play, recite the numbers back to me with no spaces. After each round, I will add another number.
@@ -422,7 +443,7 @@ start https://www.google.com/
 goto opening
 
 :hi
-echo Hi %name%.
+echo Hi %name%. Your favorite color is %memquesttt% %favcolor%! I know everything.
 goto opening
 
 :howareyou
